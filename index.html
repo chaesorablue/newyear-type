@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>새해 다짐 유형 테스트 - 나는 갓생파? 힐링파?</title>
+<meta name="description" content="갓생 다이어리? 원데이 클래스? 쉼표 힐링러? 질문 12개로 보는 8가지 새해 다짐 유형.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="새해에 나는 갓생파? 힐링파? 🌅✨">
+<meta property="og:description" content="질문 12개, 1분! 갓생 루틴 다이어리부터 맛집 여행 번개형까지, 내 새해 다짐 유형은?">
+<meta property="og:image" content="https://chaesorablue.github.io/newyear-type/og.png">
+<meta property="og:url" content="https://chaesorablue.github.io/newyear-type/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chaesorablue.github.io/newyear-type/og.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* 새해: 해돋이 살구빛 바탕에 결과 색이 번짐. 질문은 엄지로 누르기 쉬운 큰 버튼 두 개 */
+:root{
+  --bg1:#fff6e8; --bg2:#ffdcc2; --ink:#3a2a1f; --muted:#6f5a4c; --card:#fffdf8e8;
+  --pick:#e0662f; --pick-dark:#a3421a; --pick-ink:#fff;
+  --f-display:"Jua","Gowun Dodum",system-ui,sans-serif;
+  --f-body:"Gowun Dodum","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;word-break:keep-all;overflow-wrap:break-word}
+body{font-family:var(--f-body);color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;
+  min-height:100vh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:24px;padding:24px 20px;box-shadow:0 10px 30px #3a2a1f14}
+h1,h2{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
+
+.intro{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;background:#f6e6df}
+.intro h1{font-size:clamp(32px,8.6vw,44px);line-height:1.15}
+.intro p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.cta{background:var(--pick);color:var(--pick-ink);border:0;border-radius:999px;padding:16px 36px;font-family:var(--f-display);font-size:22px;box-shadow:0 6px 0 var(--pick-dark)}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 var(--pick-dark)}
+.meta{font-size:13px;color:var(--muted)}
+
+.bar{height:10px;background:#fff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pick);border-radius:99px;transition:width .3s}
+.qn{font-family:var(--f-display);color:var(--pick-dark);font-size:18px;margin-top:14px}
+.q h2{font-size:clamp(22px,6vw,27px);line-height:1.35;margin:6px 0 18px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{text-align:left;background:#fff;border:2px solid #fff;border-radius:16px;padding:16px 18px;font-size:17px;line-height:1.45;color:var(--ink);box-shadow:0 3px 0 #3a2a1f1a;transition:border-color .15s,transform .1s}
+.opt:hover{border-color:var(--pick)}
+.opt:active{transform:scale(.98)}
+.back{background:none;border:0;color:var(--muted);font-size:14px;padding:8px 0 0;align-self:flex-start}
+
+.res{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.res .lab{font-size:14px;color:var(--muted)}
+.res .ph{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block;background:#f6e6df}
+.res .ai{font-size:12px;color:var(--muted)}
+.res h1{font-size:clamp(28px,7.6vw,40px);line-height:1.2}
+.res .one{font-size:18px;line-height:1.55;margin:0;max-width:26em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tags span{background:#fff;border-radius:99px;padding:4px 12px;font-size:14px}
+.sec{display:flex;flex-direction:column}
+.sec h3{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0 0 8px}
+.sec ul{margin:0;padding-left:20px;line-height:1.7;font-size:16px}
+.sec p{margin:0;line-height:1.7;font-size:16px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{background:#fff;border-radius:16px;padding:10px 10px 14px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.m img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:#f6e6df}
+.m .k{font-size:13px;color:var(--muted)}
+.m b{font-family:var(--f-display);font-weight:400;font-size:17px;word-break:keep-all}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share button{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;text-align:center;font-family:var(--f-body)}
+.b1{background:var(--pick-dark);color:#fff}
+.b2{background:#fff;color:var(--ink)}
+.b3{grid-column:1/-1;background:var(--ink);color:#fff}
+.toast{min-height:20px;text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+.more{display:flex;flex-direction:column;gap:10px}
+.more a{display:block;background:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.5}
+.more a b{display:block;font-size:16px}
+.ad{border:2px dashed #f2b48f;background:#fffaf4!important}
+.ad small{color:var(--muted)}
+.dex{display:flex;flex-direction:column;gap:10px}
+.dex button{display:flex;gap:12px;align-items:center;background:#fff;border:0;border-radius:14px;padding:10px 12px;text-align:left;color:inherit;width:100%}
+.dex img{width:60px;height:60px;object-fit:cover;border-radius:12px;flex:none;background:#f6e6df}
+.dex b{font-family:var(--f-display);font-weight:400;font-size:18px}
+.dex small{display:block;font-size:14px;color:var(--muted)}
+.foot{text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+.foot a{color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="card intro" id="v-intro">
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+    <h1>새해에 나는<br>갓생파? 힐링파?</h1>
+    <p>새해 마음가짐으로 보는 <b>나의 새해 다짐 유형</b>!<br>다짐 없어도 OK, 마음 가는 쪽을 고르면 끝!</p>
+    <button class="cta" id="start" type="button">테스트 시작</button>
+    <div class="meta">질문 12개 · 1분 · 로그인·개인정보 없음</div>
+  </section>
+
+  <section class="card q" id="v-q" hidden>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div class="qn" id="qn"></div>
+    <h2 id="qt"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back" type="button">← 이전 질문</button>
+  </section>
+
+  <div id="v-res" hidden style="display:flex;flex-direction:column;gap:16px">
+    <section class="card res">
+      <div class="lab" id="r-lab">새해에 나는</div>
+      <img class="ph" id="r-img" alt="" width="640" height="640">
+      <div class="ai">※ AI로 그린 가상 캐릭터 일러스트예요</div>
+      <h1 id="r-name"></h1>
+      <p class="one" id="r-one"></p>
+      <div class="tags" id="r-tags"></div>
+    </section>
+    <section class="card sec">
+      <h3>이럴 때 딱 나</h3>
+      <ul id="r-list"></ul>
+    </section>
+    <section class="card sec">
+      <h3>찰떡 새해 메이트 · 같이 하면 티격태격</h3>
+      <div class="match" id="r-match"></div>
+    </section>
+    <section class="card sec">
+      <h3>올해 다짐 오래 가는 팁</h3>
+      <p id="r-tip"></p>
+    </section>
+    <section class="card">
+      <div class="share">
+        <button class="b1" id="sh" type="button">결과 공유하기</button>
+        <button class="b2" id="cp" type="button">링크 복사</button>
+        <button class="b2" id="img" type="button">결과 카드 저장</button>
+        <button class="b2" id="again" type="button">다시 하기</button>
+        <button class="b3" id="all" type="button">8가지 새해 다짐 유형 전부 보기</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+    <section class="card more">
+      <a href="https://blog.naver.com/jjun0306" target="_blank" rel="noopener"><b>Jo프로의 일상 블로그</b>경제·생활 정보부터 AI 영상까지, 테스트 만든 사람의 블로그</a>
+      <a class="ad" href="https://higgsfield.ai?fpr=junbyoung-cf39f6" target="_blank" rel="noopener sponsored"><b>#광고 내 새해 인사를 AI 영상으로?</b>글과 그림으로 AI 영상을 만드는 도구 Higgsfield<br><small>제휴 링크입니다. 가입·구매 시 수수료를 받을 수 있습니다.</small></a>
+    </section>
+  </div>
+
+  <section class="card sec" id="v-all" hidden>
+    <h3>새해 다짐 8유형 도감</h3>
+    <div class="dex" id="all-list"></div>
+    <button class="back" id="all-back" type="button">← 돌아가기</button>
+  </section>
+
+  <div class="foot">재미로 보는 테스트예요. 답변은 어디에도 저장되지 않아요.<br>특정 브랜드·제품과 관계없어요. 그림은 모두 AI로 그린 가상 캐릭터예요.<br>만든 사람 <a href="https://chaesorablue.github.io/" target="_blank" rel="noopener">Jo프로</a></div>
+</div>
+
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+
+<script>
+/* 세 축: 목표(U 도전·성장 / C 여유·행복), 사람(A 혼자 / T 함께), 방식(J 계획 / F 일단 시작). 각 축 첫 질문은 1.5점이라 동점이 없음 */
+const Q = [
+  {ax:0,t:"1월 1일 아침, 눈 뜨자마자 드는 생각은?",a:"올해는 꼭 새로운 걸 해낸다!",b:"올해는 좀 더 편하게 살자~"},
+  {ax:1,t:"새해 다짐을 지킬 때 힘이 되는 건?",a:"나 혼자만의 조용한 약속",b:"같이 하는 친구의 응원"},
+  {ax:2,t:"새해 다짐은 어떻게 세울까?",a:"다이어리에 월별로 적어 둔다",b:"생각나면 그때 바로 시작한다"},
+  {ax:0,t:"연말에 받고 싶은 선물은?",a:"새 운동화나 배우고 싶던 책",b:"푹신한 잠옷과 맛있는 간식"},
+  {ax:1,t:"새해 첫 운동을 한다면?",a:"이어폰 끼고 혼자 걷기",b:"친구랑 배드민턴 한 판"},
+  {ax:2,t:"운동이든 공부든, 첫날의 나는?",a:"순서를 미리 찾아보고 시작한다",b:"일단 해 보면서 방법을 찾는다"},
+  {ax:0,t:"올해 꼭 이루고 싶은 건 어느 쪽?",a:"자격증, 실력, 기록 같은 성과",b:"잘 자고 잘 먹고 많이 웃기"},
+  {ax:1,t:"새해 해돋이를 본다면?",a:"혼자 조용히 소원 빌기",b:"다 같이 \"와~\" 하며 사진 찍기"},
+  {ax:2,t:"용돈이나 월급이 들어오면?",a:"쓸 곳과 모을 곳부터 나눈다",b:"그달 상황 보면서 쓴다"},
+  {ax:0,t:"갑자기 한가한 주말 아침이 생겼다!",a:"배우고 싶던 걸 한 시간 해 본다",b:"늦잠 자고 느긋하게 브런치"},
+  {ax:1,t:"다짐이 흐지부지될 것 같을 때?",a:"나만의 체크표를 다시 꺼내 본다",b:"단톡방에 \"나 좀 잡아 줘!\"를 외친다"},
+  {ax:2,t:"1월 중순, 계획이 살짝 밀렸다!",a:"일정을 고쳐서 다시 맞춘다",b:"괜찮아, 2월부터 새로 하면 돼"},
+];
+const T = {
+  UAJ:{k:"diary",n:"갓생 루틴 다이어리형",pt:"꾸준함의 힘",c:["#e8f1ff","#4a78c9"],one:"아침 루틴부터 월별 목표까지 다이어리에 꼼꼼히 적는 타입. 작은 체크 표시가 쌓여 큰 변화를 만들어요.",tags:["갓생루틴","다이어리","체크리스트"],
+    l:["새 다이어리를 12월에 미리 사 둬요.","형광펜 색깔마다 뜻이 있어요.","체크 표시 하나에 하루가 뿌듯해요."],
+    tip:"목표를 하루 10분짜리로 쪼개 보세요. 빈칸이 생겨도 다음 날 다시 채우면 그게 성공이에요."},
+  UAF:{k:"class",n:"일단 시작 원데이 클래스형",pt:"망설임 없는 실행력",c:["#fff1dc","#e0913a"],one:"배우고 싶은 게 생기면 그날 바로 신청하는 타입. 1년에 새로운 취미가 몇 개씩 생겨요.",tags:["일단시작","원데이클래스","취미부자"],
+    l:["신청 버튼 누르는 속도가 엄청 빨라요.","집에 취미 도구가 하나씩 늘어나요.","해 보고 아니면 쿨하게 다음으로 가요."],
+    tip:"올해 시작한 것 중 딱 하나만 3개월 이어 가 보세요. 진짜 내 취미가 뭔지 보여요."},
+  UTJ:{k:"crew",n:"운동 크루 대장형",pt:"모두를 이끄는 추진력",c:["#e2f6ea","#3b9a63"],one:"같이 할 사람을 모아 일정표까지 짜는 타입. 혼자라면 포기했을 친구들도 덕분에 끝까지 가요.",tags:["운동크루","같이하면완주","단톡방반장"],
+    l:["단톡방에 출석 체크를 올려요.","모일 장소와 시간을 깔끔하게 공지해요.","빠진 친구에게 다정하게 연락해요."],
+    tip:"가끔은 대장 역할을 돌아가며 맡겨 보세요. 모두가 주인공이 되면 크루가 더 오래 가요."},
+  UTF:{k:"challenge",n:"즉흥 챌린지 메이커형",pt:"재미를 만드는 아이디어",c:["#ffe6ef","#d0577f"],one:"\"우리 이거 해 볼래?\" 한마디로 친구들을 새 도전에 끌어들이는 타입. 도전도 놀이처럼 신나게 해요.",tags:["챌린지","일단해보자","같이도전"],
+    l:["갑자기 '한 달 챌린지'를 만들어요.","벌칙과 상품 아이디어가 넘쳐요.","실패해도 웃긴 추억은 꼭 남아요."],
+    tip:"챌린지 규칙을 세 줄로 적어 두면 중간에 흐지부지되지 않아요. 기록 사진도 잊지 마세요!"},
+  CAJ:{k:"bucket",n:"소확행 버킷리스트형",pt:"작은 행복을 모으는 섬세함",c:["#f3ecff","#8a6cc8"],one:"'올해 해 보고 싶은 작은 일' 목록을 만드는 타입. 거창하지 않아도 하나씩 지우는 재미가 커요.",tags:["소확행","버킷리스트","차곡차곡"],
+    l:["목록에 '붕어빵 세 마리 먹기'도 있어요.","가 보고 싶은 카페가 지도에 저장돼 있어요.","하나 이룰 때마다 사진을 남겨요."],
+    tip:"목록을 계절별로 나눠 보세요. 봄·여름·가을·겨울마다 꺼내 볼 행복이 생겨요."},
+  CAF:{k:"rest",n:"나만의 쉼표 힐링러형",pt:"나를 돌보는 여유",c:["#e6f4f6","#4f9aa6"],one:"새해 다짐이 '무리하지 않기'인 타입. 쉴 때 확실히 쉬어서, 필요할 땐 오히려 힘이 넘쳐요.",tags:["쉼표","힐링","나를돌보기"],
+    l:["푹 자는 것도 계획이라고 생각해요.","산책하다 마음에 드는 길을 찾아요.","따뜻한 차 한 잔에 기분이 풀려요."],
+    tip:"쉬는 시간을 달력에 미리 적어 두세요. 마음 편히 쉬면 회복이 두 배예요."},
+  CTJ:{k:"family",n:"약속 지킴이 다정러형",pt:"곁을 챙기는 따뜻함",c:["#fff4d6","#c99a2a"],one:"가족·친구 생일과 모임 날짜를 다 챙기는 타입. 올해 다짐도 '소중한 사람들과 더 자주 보기'예요.",tags:["다정함","약속지킴이","함께라서좋아"],
+    l:["달력에 생일이 빼곡히 적혀 있어요.","안부 연락을 먼저 보내요.","모임 사진을 제일 먼저 공유해요."],
+    tip:"한 달에 한 번 '안부 데이'를 정해 보세요. 짧은 연락 하나도 큰 선물이 돼요."},
+  CTF:{k:"trip",n:"맛집 여행 번개형",pt:"추억을 만드는 행동력",c:["#ffe8dc","#d4693f"],one:"\"이번 주말에 바다 볼래?\"가 입버릇인 타입. 올해도 맛있는 것과 웃음 가득한 추억을 잔뜩 만들 거예요.",tags:["번개여행","맛집탐방","추억부자"],
+    l:["여행 결정이 하루 만에 끝나요.","맛집 이야기만 나오면 눈이 반짝여요.","사진첩이 음식 사진으로 가득해요."],
+    tip:"떠나기 전에 날씨와 돌아오는 교통편만 확인해도 훨씬 편해요. 작은 여행 저금통도 만들어 보세요."},
+};
+const BEST = {UAJ:"CTF",CTF:"UAJ",UAF:"CTJ",CTJ:"UAF",UTJ:"CAF",CAF:"UTJ",UTF:"CAJ",CAJ:"UTF"};
+const WORST = {UAJ:"UTF",UTF:"UAJ",UAF:"UTJ",UTJ:"UAF",CAJ:"CTF",CTF:"CAJ",CAF:"CTJ",CTJ:"CAF"};
+const AX = [["U","C"],["A","T"],["J","F"]];
+const byK = Object.fromEntries(Object.entries(T).map(([code,v])=>[v.k,code]));
+const $ = id => document.getElementById(id);
+const pic = r => `${r.k}.jpg`;
+const URL0 = "https://chaesorablue.github.io/newyear-type/";
+const BG0 = ["#fff6e8","#ffdcc2"];
+let i = 0, ans = [], cur = null, myCode = null;
+
+function show(v){ ["v-intro","v-q","v-res","v-all"].forEach(x=>$(x).hidden = x!==v); scrollTo({top:0,behavior:"smooth"}); }
+function bg(c){ const s = document.documentElement.style; s.setProperty("--bg1", c[0]); s.setProperty("--bg2", c[1]); }
+
+function ask(){
+  const q = Q[i];
+  $("prog").style.width = (i/Q.length*100)+"%";
+  $("qn").textContent = `Q${i+1} / ${Q.length}`;
+  $("qt").textContent = q.t;
+  $("opts").innerHTML = "";
+  [["a",q.a],["b",q.b]].forEach(([k,txt])=>{
+    const b = document.createElement("button"); b.className="opt"; b.type="button"; b.id=`opt-${k}`; b.textContent = txt;
+    b.onclick = () => { ans[i] = k; i++; i < Q.length ? ask() : finish(); };
+    $("opts").appendChild(b);
+  });
+  $("back").hidden = i===0;
+}
+function finish(){
+  const sc = [0,0,0];
+  Q.forEach((q,n)=>{ const w = n<3 ? 1.5 : 1; sc[q.ax] += ans[n]==="a" ? w : -w; });
+  const code = sc.map((s,n)=>AX[n][s>0?0:1]).join("");
+  myCode = code;
+  history.replaceState(null,"","#"+T[code].k);
+  result(code, "mine");
+}
+function result(code, from){
+  cur = code; const r = T[code];
+  bg(r.c);
+  $("r-lab").textContent = from==="mine" ? "새해에 나는" : from==="dex" ? "새해 다짐 유형 도감" : "새해에 친구는";
+  $("r-img").src = pic(r); $("r-img").alt = `${r.n} AI 일러스트, ${r.pt}`;
+  $("r-name").textContent = r.n; $("r-one").textContent = r.one;
+  $("r-tags").innerHTML = r.tags.map(t=>`<span>#${t}</span>`).join("");
+  $("r-list").innerHTML = r.l.map(t=>`<li>${t}</li>`).join("");
+  const b = T[BEST[code]], w = T[WORST[code]];
+  $("r-match").innerHTML = `<div class="m"><span class="k">찰떡 케미</span><img src="${pic(b)}" alt="" loading="lazy"><b>${b.n}</b></div><div class="m"><span class="k">같이 하면 티격태격</span><img src="${pic(w)}" alt="" loading="lazy"><b>${w.n}</b></div>`;
+  $("r-tip").textContent = r.tip;
+  $("again").textContent = myCode ? "다시 하기" : "나도 해 보기";
+  show("v-res");
+}
+
+function toast(t){ $("toast").textContent = t; setTimeout(()=>{ if($("toast").textContent===t) $("toast").textContent=""; }, 2500); }
+function shareUrl(){ return URL0 + "#" + T[cur].k; }
+function shareText(){ return cur===myCode ? `새해에 나는 ${T[cur].n}! 너는 갓생파야 힐링파야?` : `새해 다짐 유형 테스트에 ${T[cur].n}도 있어! 너는 뭐가 나올까?`; }
+async function copy(){
+  try { await navigator.clipboard.writeText(shareText()+"\n"+shareUrl()); toast("링크를 복사했어요. 친구에게 붙여 넣어 보세요!"); }
+  catch(e){ prompt("이 링크를 복사하세요", shareUrl()); }
+}
+
+function wrapText(ctx, text, x, y, maxW, lh){
+  let line = "", lines = [];
+  for (const w of text.split(" ")){ const test = line ? line+" "+w : w; if (ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; } else line = test; }
+  lines.push(line); lines.forEach((l,n)=>ctx.fillText(l, x, y+n*lh)); return lines.length;
+}
+function loadImg(src){ return new Promise((ok,no)=>{ const m = new Image(); m.onload = () => ok(m); m.onerror = no; m.src = src; }); }
+async function card(){
+  await document.fonts.ready;
+  const r = T[cur], cv = $("cv"), ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0,0,1080,1350); g.addColorStop(0,r.c[0]); g.addColorStop(1,r.c[1]);
+  ctx.fillStyle = g; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle = "rgba(255,253,248,.92)"; ctx.beginPath(); ctx.roundRect(60,60,960,1230,56); ctx.fill();
+  ctx.textAlign = "center"; ctx.fillStyle = "#6f5a4c"; ctx.font = "40px Jua, sans-serif";
+  ctx.fillText(cur===myCode ? "새해에 나는" : "새해 다짐 유형 테스트", 540, 140);
+  try {
+    const m = await loadImg(pic(r));
+    ctx.save(); ctx.beginPath(); ctx.roundRect(270,175,540,540,40); ctx.clip(); ctx.drawImage(m,270,175,540,540); ctx.restore();
+  } catch(e){}
+  ctx.fillStyle = "#3a2a1f"; ctx.font = (r.n.length > 12 ? "66px" : "76px") + " Jua, sans-serif"; ctx.fillText(r.n, 540, 815);
+  ctx.font = "40px 'Gowun Dodum', sans-serif";
+  const n = wrapText(ctx, r.one, 540, 890, 840, 58);
+  ctx.font = "36px 'Gowun Dodum', sans-serif"; ctx.fillStyle = "#a3421a";
+  ctx.fillText(r.tags.map(t=>"#"+t).join("  "), 540, 900 + n*58 + 24);
+  ctx.fillStyle = "#6f5a4c"; ctx.font = "36px Jua, sans-serif";
+  ctx.fillText(`찰떡 케미 ${T[BEST[cur]].n}`, 540, 1160);
+  ctx.font = "28px 'Gowun Dodum', sans-serif"; ctx.fillText("새해 다짐 유형 테스트 · chaesorablue.github.io/newyear-type", 540, 1225);
+  return new Promise(res => cv.toBlob(res, "image/png"));
+}
+async function saveImg(){
+  const blob = await card(), name = `새해다짐유형_${T[cur].n}.png`;
+  const file = new File([blob], name, {type:"image/png"});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], text: shareText()+" "+shareUrl()}); return; } catch(e){ if (e.name==="AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000); toast("결과 카드를 저장했어요.");
+}
+async function share(){
+  if (navigator.share) { try { await navigator.share({title:"새해 다짐 유형 테스트", text:shareText(), url:shareUrl()}); return; } catch(e){ if (e.name==="AbortError") return; } }
+  copy();
+}
+function all(){
+  $("all-list").innerHTML = Object.entries(T).map(([code,r])=>
+    `<button type="button" data-code="${code}"><img src="${pic(r)}" alt="" loading="lazy"><span><b>${r.n}</b><small>${r.tags.map(t=>"#"+t).join(" ")}</small></span></button>`).join("");
+  $("all-list").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const c = b.dataset.code; history.replaceState(null,"","#"+T[c].k); result(c, c===myCode ? "mine" : "dex");
+  });
+  show("v-all");
+}
+
+$("mosaic").innerHTML = Object.values(T).map(r=>`<img src="${pic(r)}" alt="">`).join("");
+$("start").onclick = () => { i = 0; ans = []; show("v-q"); ask(); };
+$("back").onclick = () => { if (i>0){ i--; ask(); } };
+$("again").onclick = () => { history.replaceState(null,"",location.pathname); bg(BG0); i=0; ans=[]; show("v-q"); ask(); };
+$("cp").onclick = copy; $("sh").onclick = share; $("img").onclick = saveImg; $("all").onclick = all;
+$("all-back").onclick = () => cur ? show("v-res") : show("v-intro");
+function route(){
+  const code = byK[location.hash.slice(1)];
+  if (code) result(code, code===myCode ? "mine" : "friend");
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
